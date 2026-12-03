@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of SEC EDGAR Form D Startup Funding & Executive Leads API",
+  "description": "Structured SEC EDGAR Form D private placement filings with dollar amounts and executives.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Form D Funding Leads Dataset",
+      "description": "Dataset containing parsed SEC Form D funding rounds, issuer contacts, and executives.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

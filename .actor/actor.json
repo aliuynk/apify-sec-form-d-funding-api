@@ -5,7 +5,12 @@
   "description": "Streams real-time SEC Form D private placement filings directly from EDGAR EFTS + XML, extracting company name, phone, executives, industry group, offering amount, amount sold, minimum investment, and B2B operating startup filters with zero proxies.",
   "version": "1.0",
   "buildTag": "latest",
-  "input": "./input_schema.json",
+  "defaultMemoryMbytes": 256,
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
   "dockerfile": "../Dockerfile",
   "readme": "../README.md"
 }

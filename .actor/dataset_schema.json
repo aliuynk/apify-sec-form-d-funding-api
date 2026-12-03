@@ -1,0 +1,127 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "companyName": {
+        "type": "string",
+        "description": "Legal name of the filing issuer.",
+        "nullable": true,
+        "example": "Example Robotics Inc."
+      },
+      "cik": {
+        "type": "string",
+        "description": "10-digit SEC Central Index Key.",
+        "nullable": true,
+        "example": "0001234567"
+      },
+      "filingDate": {
+        "type": "string",
+        "description": "ISO date of the Form D submission.",
+        "nullable": true,
+        "example": "2026-12-01"
+      },
+      "state": {
+        "type": "string",
+        "description": "Two-letter business state or country code.",
+        "nullable": true,
+        "example": "CA"
+      },
+      "city": {
+        "type": "string",
+        "description": "Issuer headquarters city.",
+        "nullable": true,
+        "example": "San Francisco"
+      },
+      "phone": {
+        "type": "string",
+        "description": "Issuer phone number listed on Form D.",
+        "nullable": true,
+        "example": "4155550100"
+      },
+      "industryGroup": {
+        "type": "string",
+        "description": "SEC Form D industry group classification.",
+        "nullable": true,
+        "example": "Other Technology"
+      },
+      "isPooledInvestmentFund": {
+        "type": "boolean",
+        "description": "True if the filer is a VC/hedge/pooled investment fund.",
+        "nullable": true,
+        "example": false
+      },
+      "totalOfferingAmountUsd": {
+        "type": "number",
+        "description": "Total offering size in USD (null if Indefinite).",
+        "nullable": true,
+        "example": 5000000
+      },
+      "totalAmountSoldUsd": {
+        "type": "number",
+        "description": "Capital already sold in USD as of filing date.",
+        "nullable": true,
+        "example": 2250000
+      },
+      "executives": {
+        "type": "array",
+        "description": "List of executive officers and directors named on Form D.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "nullable": true },
+            "roles": { "type": "array", "items": { "type": "string" }, "nullable": true }
+          },
+          "required": [],
+          "additionalProperties": true
+        },
+        "nullable": true,
+        "example": [{ "name": "Example Executive", "roles": ["Executive Officer"] }]
+      },
+      "filingUrl": {
+        "type": "string",
+        "description": "Direct link to the SEC EDGAR filing index.",
+        "nullable": true,
+        "example": "https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/0001234567-26-000001-index.htm"
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Recent SEC Form D startup funding rounds & executives",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "filingDate",
+          "industryGroup",
+          "city",
+          "state",
+          "totalOfferingAmountUsd",
+          "totalAmountSoldUsd",
+          "phone",
+          "isPooledInvestmentFund",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": { "label": "Company", "format": "text" },
+          "filingDate": { "label": "Filed", "format": "date" },
+          "industryGroup": { "label": "Industry", "format": "text" },
+          "city": { "label": "City", "format": "text" },
+          "state": { "label": "State", "format": "text" },
+          "totalOfferingAmountUsd": { "label": "Offering ($)", "format": "number" },
+          "totalAmountSoldUsd": { "label": "Sold ($)", "format": "number" },
+          "phone": { "label": "Phone", "format": "text" },
+          "isPooledInvestmentFund": { "label": "Pooled Fund", "format": "boolean" },
+          "filingUrl": { "label": "SEC Filing", "format": "link" }
+        }
+      }
+    }
+  }
+}
