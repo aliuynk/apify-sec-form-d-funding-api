@@ -1,0 +1,52 @@
+{
+  "title": "SEC Form D Funding Leads Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "daysBack": {
+      "title": "Days Back",
+      "type": "integer",
+      "description": "How many days back from today to search SEC EDGAR Form D filings.",
+      "default": 7,
+      "prefill": 7,
+      "minimum": 1,
+      "maximum": 90
+    },
+    "maxResults": {
+      "title": "Max Filings",
+      "type": "integer",
+      "description": "Maximum number of Form D filings to fetch and emit.",
+      "default": 15,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "query": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Optional SEC EFTS search keyword (e.g., AI, Robotics, Biotech, Software). Leave empty for all Form D filings.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "excludePooledFunds": {
+      "title": "Exclude VC / Pooled Investment Funds",
+      "type": "boolean",
+      "description": "Skip Venture Capital / Hedge / Pooled Investment Funds to isolate operating startups (SaaS, Biotech, Hardware).",
+      "default": false
+    },
+    "minAmountSoldUsd": {
+      "title": "Minimum Amount Sold (USD)",
+      "type": "integer",
+      "description": "Only emit filings where Form D totalAmountSold is >= this USD threshold.",
+      "default": 0,
+      "minimum": 0
+    },
+    "enrichXml": {
+      "title": "Parse Full Form D XML",
+      "type": "boolean",
+      "description": "Fetch each filing's primary_doc.xml to extract dollar amounts, phone number, industry, and executive names/roles.",
+      "default": true
+    }
+  }
+}

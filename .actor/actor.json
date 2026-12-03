@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-d-funding-api",
+  "title": "SEC EDGAR Form D Startup Funding & Executive Leads API",
+  "description": "Streams real-time SEC Form D private placement filings directly from EDGAR EFTS + XML, extracting company name, phone, executives, industry group, offering amount, amount sold, minimum investment, and B2B operating startup filters with zero proxies.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}
